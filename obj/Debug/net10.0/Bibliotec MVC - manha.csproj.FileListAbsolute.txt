@@ -213,7 +213,6 @@ C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\bin\Debug\net10.0\runtimes\win\li
 C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\Bibliotec MVC - manha.csproj.AssemblyReference.cache
 C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\Bibliote.65390ACD.Up2Date
 C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\Bibliotec MVC - manha.sourcelink.json
-C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\fxakvbauq1-{0}-0asbakctu1-0asbakctu1.gz
 C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\hilf4h3ov1-{0}-9ha337f376-9ha337f376.gz
 C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\0o3n6un7zz-{0}-9bgtxo6ixt-9bgtxo6ixt.gz
 C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\771mvqto26-{0}-uz60jxd1fp-uz60jxd1fp.gz
@@ -238,3 +237,8 @@ C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\bses
 C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\bin\Debug\net10.0\DotNetEnv.dll
 C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\bin\Debug\net10.0\Superpower.dll
 C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\dkh9faaxh7-{0}-6d2fbgxhne-6d2fbgxhne.gz
+C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\fxakvbauq1-{0}-f601x6biu6-f601x6biu6.gz
+C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\va8477ch46-{0}-4c46bhnowa-4c46bhnowa.gz
+C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\vxye6o3n6l-{0}-xsujtiosw1-xsujtiosw1.gz
+C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\gp94w7pn4u-{0}-j7hahvgyzd-j7hahvgyzd.gz
+C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\cfwq4mfkqa-{0}-9p1l5ok7ze-9p1l5ok7ze.gz
