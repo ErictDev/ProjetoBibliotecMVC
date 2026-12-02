@@ -1,5 +1,6 @@
 
 using System.ComponentModel;
+using System.Security.Claims;
 using Bibliotec_MVC___manha.Data;
 using Bibliotec_MVC___manha.Models;
 using Bibliotec_MVC___manha.ViewModels;
@@ -232,6 +233,111 @@ public class UsuarioController : Controller
 
         return RedirectToAction("Index");
 
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Index(string? busca, int? idCurso, string? tipoUsuario, bool? excluido)
+    {
+        // Cria a consulta dos usuários e seus relacionamentos (JOIN)
+        var consulta = _context.Usuario
+            // Carrega os dados do curso associado ao aluno
+            // Include: carrega um relacionamento direto da entidade principal (Usuario)
+            .Include(u => u.Aluno)
+                // ThenInclude: carrega um relacionamento da entidade incluída anteriormente (Aluno)
+                .ThenInclude(a => a!.IdCursoNavigation)
+            .Include(u => u.Administrador)
+            // AsQueryable(): Permite construir a consulta antes de executá-la
+            // possibilita adicionar filtros, ordenações e outras condições antes da busca no banco de dados.
+            .AsQueryable();
+
+        // se existir alguma coisa na busca, vai procurar por email, nome ou curso
+        if(!string.IsNullOrWhiteSpace(busca))
+        {
+            consulta = consulta.Where(u => 
+                u.Nome.Contains(busca) ||
+                u.Email.Contains(busca) ||
+                (u.Aluno != null && 
+                    u.Aluno.IdCursoNavigation.Nome.Contains(busca))
+            );
+        }
+
+        // Filtra pelo curso selecionado
+        if(idCurso.HasValue)
+        {
+            consulta = consulta.Where(u => 
+                u.Aluno != null && 
+                u.Aluno.IdCurso == idCurso.Value);
+        }
+
+        // Filtra pelo tipo de usuário
+        if(tipoUsuario == "Aluno")
+        {
+            consulta = consulta.Where(u => u.Aluno != null);
+        }
+        else if(tipoUsuario == "Administrador")
+        {
+            consulta = consulta.Where(u => u.Administrador != null);
+        }
+
+        // Filtra pelo status do usuário
+        if(excluido.HasValue)
+        {
+            consulta = consulta.Where(u => u.Excluido == excluido.Value);
+        }
+
+        // Carrega os cursos disponíveis para o filtro
+        await CarregarCursos();
+
+        // Mantém os valores preenchidos nos campos de busca e filtros
+        ViewBag.Busca = busca;
+        ViewBag.IdCurso = idCurso;
+        ViewBag.TipoUsuario = tipoUsuario;
+        ViewBag.Excluido = excluido;
+
+        // Executa a consulta e ordena os usuários pelo nome
+        var usuarios = await consulta
+            .OrderBy(u => u.Nome)
+            .ToListAsync();
+
+        // Retorna a visualização da index(listagem de usuários), com os usuários encontrados (com filtro ou não).
+        return View(usuarios);
+        
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Excluir(int id)
+    {
+        // Obtem o ID do usuário autenticado
+        var idUsuarioLogado = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        // Impede que o adm exclua a própria conta
+        if(idUsuarioLogado == id.ToString())
+        {
+            TempData["Erro"] = "Você não pode excluir sua própria conta";
+
+            return RedirectToAction("Index");
+        }
+
+        // Busca usuário pelo ID
+        var usuario = await _context.Usuario.FirstOrDefaultAsync(u => u.IdUsuario == id);
+
+        // Verifica se o usuário existe
+        if(usuario == null)
+        {
+            return NotFound();
+        }
+
+        // Realiza a exclusão lógica do usuário
+        usuario.Excluido = true;
+
+        // Salva a alteração no banco de dados
+        await _context.SaveChangesAsync();
+
+        // Define mensagem de sucesso
+        TempData["Sucesso"] = "Usuário excluído com sucesso";
+
+        // Redireciona para a listagem de usuários.
+        return RedirectToAction("Index");
     }
 
 }

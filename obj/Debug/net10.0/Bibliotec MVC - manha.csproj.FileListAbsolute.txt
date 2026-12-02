@@ -242,3 +242,6 @@ C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\va84
 C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\vxye6o3n6l-{0}-xsujtiosw1-xsujtiosw1.gz
 C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\gp94w7pn4u-{0}-j7hahvgyzd-j7hahvgyzd.gz
 C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\cfwq4mfkqa-{0}-9p1l5ok7ze-9p1l5ok7ze.gz
+C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\586ajqxhsr-{0}-59qmy2arsj-59qmy2arsj.gz
+C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\j6y8p4lis8-{0}-jksgdeheqa-jksgdeheqa.gz
+C:\Users\Senaisp\Desktop\Bibliotec MVC - manha\obj\Debug\net10.0\compressed\0vi8nmj0k4-{0}-ff939kvd70-ff939kvd70.gz
